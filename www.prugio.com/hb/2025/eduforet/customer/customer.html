@@ -795,6 +795,18 @@ if(!confirm("방문예약을 신청하시겠습니까?")) return;
 sendToSheet({ name: name, phone: phone, date: date, time: time, src: sheetSrc(), memo: '' });
 
 
+// ===== [추가] Google Ads 방문예약 전환 기록 =====
+// 메일(EmailJS) 발송 성공 여부와 관계없이 시트 저장과 함께 전환을 기록한다.
+// (메일 API 오류만으로 실제 문의가 전환 집계에서 빠지지 않도록)
+if (typeof gtag === 'function') {
+  gtag('event', 'conversion', {
+    'send_to': 'AW-18610686579/YqWZCNLT38QdEPOUoqpF',
+    'value': 1.0,
+    'currency': 'KRW'
+  });
+}
+
+
 
 
 
@@ -818,15 +830,6 @@ templateParams
 .then(function(response){
 
 alert("방문예약 신청이 완료되었습니다.");
-
-				// [추가] Google Ads 방문예약 전환 기록
-				if (typeof gtag === 'function') {
-					gtag('event', 'conversion', {
-						'send_to': 'AW-18610686579/YqWZCNLT38QdEPOUoqpF',
-						'value': 1.0,
-						'currency': 'KRW'
-					});
-				}
 
 $("#visitForm")[0].reset();
 
