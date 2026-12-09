@@ -1911,6 +1911,39 @@ $("#btnReg").text("방문예약 신청하기");
     display:block;
 }
 /* =========================
+   모바일 팝업 넘김 (PC 숨김)
+========================= */
+
+.popup-nav{
+    display:none;
+}
+
+.popup-nav button{
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.45);
+    background:rgba(255,255,255,.12);
+    color:#fff;
+    font-size:16px;
+    line-height:1;
+    cursor:pointer;
+}
+
+.popup-nav button:hover{
+    opacity:.75;
+}
+
+.popup-nav span{
+    min-width:52px;
+    text-align:center;
+    color:#fff;
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:.04em;
+}
+
+/* =========================
    하단 닫기
 ========================= */
 
@@ -1990,6 +2023,15 @@ $("#btnReg").text("방문예약 신청하기");
     /* 현재 팝업만 표시 */
     .popup.mobile-active{
         display:block;
+    }
+
+    /* 팝업 넘김 */
+    .popup-nav{
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        gap:12px;
+        margin-top:14px;
     }
 
     /* 하단 버튼 */
@@ -2126,6 +2168,21 @@ $("#btnReg").text("방문예약 신청하기");
         </div>
 
 
+        <!-- ==========================
+             모바일 팝업 넘김 (1/3)
+        =========================== -->
+
+        <div class="popup-nav">
+
+            <button type="button" onclick="movePop(-1);" aria-label="이전 팝업">‹</button>
+
+            <span id="popup-counter">1/3</span>
+
+            <button type="button" onclick="movePop(1);" aria-label="다음 팝업">›</button>
+
+        </div>
+
+
     </div>
 
 </div>
@@ -2173,6 +2230,62 @@ function getCookie(name){
 ========================================== */
 
 var mobilePopupIndex = 0;
+
+
+/* ==========================================
+   팝업 순번 표시
+========================================== */
+
+function updatePopCounter(){
+
+    var counter =
+        document.getElementById("popup-counter");
+
+    if(!counter) return;
+
+    var popups =
+        document.querySelectorAll(".popup");
+
+    counter.textContent =
+        (mobilePopupIndex + 1) + "/" + popups.length;
+}
+
+
+/* ==========================================
+   이전 / 다음 팝업 (모바일)
+========================================== */
+
+function movePop(direction){
+
+    if(window.innerWidth > 768) return;
+
+    var popups =
+        document.querySelectorAll(".popup");
+
+    if(!popups.length) return;
+
+    var next = mobilePopupIndex + direction;
+
+    if(next < 0) next = 0;
+
+    if(next > popups.length - 1) next = popups.length - 1;
+
+    if(next === mobilePopupIndex) return;
+
+    if(popups[mobilePopupIndex]){
+
+        popups[mobilePopupIndex]
+            .classList.remove("mobile-active");
+
+    }
+
+    mobilePopupIndex = next;
+
+    popups[mobilePopupIndex]
+        .classList.add("mobile-active");
+
+    updatePopCounter();
+}
 
 
 /* ==========================================
@@ -2224,6 +2337,8 @@ function closePop(){
 
             popups[mobilePopupIndex]
                 .classList.add("mobile-active");
+
+            updatePopCounter();
 
         }
         else{
@@ -2278,6 +2393,8 @@ document.addEventListener(
                     .classList.add("mobile-active");
 
             }
+
+            updatePopCounter();
 
         }
 
