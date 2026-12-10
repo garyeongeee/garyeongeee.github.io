@@ -86,6 +86,11 @@ img {
     display: block;
 }
 
+/* picture 요소는 레이아웃에 영향을 주지 않게 (WebP + PNG 폴백용, 2026-12-11) */
+picture {
+    display: contents;
+}
+
 /* 공통 wrapper */
 #wrap {
     width: 100%;
