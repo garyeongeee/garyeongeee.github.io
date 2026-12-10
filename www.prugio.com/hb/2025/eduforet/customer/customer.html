@@ -454,7 +454,7 @@ caption{overflow:hidden;width:0;height:0;font-size:0;line-height:0;}
 <tr>
 <th>성명 *</th>
 <td>
-<input type="text" id="name">
+<input type="text" id="name" name="name" autocomplete="name">
 </td>
 </tr>
 
@@ -462,17 +462,7 @@ caption{overflow:hidden;width:0;height:0;font-size:0;line-height:0;}
 <th>연락처 *</th>
 <td>
 
-<select id="phone1">
-<option>010</option>
-</select>
-
--
-
-<input type="text" id="phone2" maxlength="4">
-
--
-
-<input type="text" id="phone3" maxlength="4">
+<input type="tel" id="phone" name="tel" autocomplete="tel" inputmode="tel" maxlength="13" placeholder="010-1234-5678">
 
 </td>
 </tr>
@@ -552,6 +542,11 @@ margin:0 5px;
 width:120px;
 }
 
+#phone{
+width:100%;
+max-width:330px;
+}
+
 input,select{
 padding:6px;
 font-size:14px;
@@ -606,6 +601,10 @@ margin:0 3px;
 #phone3{
 width:80px;
 display:inline-block;
+}
+
+#phone{
+max-width:100%;
 }
 
 #visit_date{
@@ -717,20 +716,31 @@ $("#visit_date").attr("min", today);
 
 
 
-// 휴대폰 숫자만 입력
+// 휴대폰 자동입력/입력 정리
+// autocomplete="tel"로 들어오는 값이 "010-1234-5678" 또는 숫자만이어도
+// 하이픈·숫자만 남기고, 칸을 벗어날 때 "010-1234-5678" 형식으로 맞춘다.
 
-$("#phone2,#phone3").on("input",function(){
-this.value=this.value.replace(/[^0-9]/g,'');
+function normPhone(v){
+var d=(v||"").replace(/[^0-9]/g,"");
+if(d.length>11) d=d.slice(0,11);
+if(d.length==11) return d.slice(0,3)+"-"+d.slice(3,7)+"-"+d.slice(7);
+if(d.length==10) return d.slice(0,3)+"-"+d.slice(3,6)+"-"+d.slice(6);
+if(d.length==9) return (d.indexOf("02")==0) ? d.slice(0,2)+"-"+d.slice(2,5)+"-"+d.slice(5) : d.slice(0,3)+"-"+d.slice(3,6)+"-"+d.slice(6);
+if(d.length==8) return d.slice(0,4)+"-"+d.slice(4);
+return d;
+}
+
+function phoneDigits(v){
+return (v||"").replace(/[^0-9]/g,"");
+}
+
+$("#phone").on("input",function(){
+var v=this.value.replace(/[^0-9-]/g,"");
+if(v!==this.value) this.value=v;
 });
 
-
-
-// 자동 이동
-
-$("#phone2").keyup(function(){
-if($(this).val().length==4){
-$("#phone3").focus();
-}
+$("#phone").on("blur",function(){
+this.value=normPhone(this.value);
 });
 
 
@@ -739,7 +749,7 @@ $("#btnReg").click(function(){
 
 var name=$("#name").val();
 
-var phone=$("#phone1").val()+"-"+$("#phone2").val()+"-"+$("#phone3").val();
+var phone=normPhone($("#phone").val());
 
 var date=$("#visit_date").val();
 
@@ -764,9 +774,9 @@ return;
 
 
 
-if($("#phone2").val()=="" || $("#phone3").val()==""){
+if(phoneDigits($("#phone").val()).length<9){
 alert("연락처를 입력하세요");
-$("#phone2").focus();
+$("#phone").focus();
 return;
 }
 
