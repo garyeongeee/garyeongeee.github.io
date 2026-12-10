@@ -447,7 +447,8 @@ caption{overflow:hidden;width:0;height:0;font-size:0;line-height:0;}
 
 <form id="visitForm">
 
-<center><h3>방문예약 신청</h3>
+<center><h3>모델하우스 사전 방문 상담 예약</h3>
+<p class="reserve_hint">이름 · 연락처 · 방문 희망일만 입력하시면 예약이 접수됩니다.</p>
 
 <table class="reserve_table">
 
@@ -468,28 +469,9 @@ caption{overflow:hidden;width:0;height:0;font-size:0;line-height:0;}
 </tr>
 
 <tr>
-<th>방문일자 </th>
+<th>방문 희망일 </th>
 <td>
 <input type="date" id="visit_date">
-</td>
-</tr>
-
-<tr>
-<th>방문시간 </th>
-<td>
-
-<select id="visit_time">
-<option value="">시간선택</option>
-<option>10:00</option>
-<option>11:00</option>
-<option>12:00</option>
-<option>13:00</option>
-<option>14:00</option>
-<option>15:00</option>
-<option>16:00</option>
-<option>17:00</option>
-</select>
-
 </td>
 </tr>
 
@@ -499,7 +481,7 @@ caption{overflow:hidden;width:0;height:0;font-size:0;line-height:0;}
 <div class="btn_area">
 
 <button type="button" id="btnReg">
-방문예약 신청하기
+사전 방문 상담 예약하기
 </button>
 
 </div>
@@ -521,6 +503,15 @@ width:150px;
 background:#f5f5f5;
 padding:10px;
 border-bottom:1px solid #ddd;
+}
+
+.reserve_hint{
+max-width:600px;
+margin:0 auto 6px;
+font-size:13px;
+color:#d8d8d8;
+text-align:center;
+line-height:1.6;
 }
 
 .reserve_table td{
@@ -760,7 +751,7 @@ var phone=normPhone($("#phone").val());
 
 var date=$("#visit_date").val();
 
-var time=$("#visit_time").val();
+var time=$("#visit_time").val() || "미지정";
 
 
 
@@ -847,14 +838,14 @@ alert("방문예약 신청이 완료되었습니다.");
 $("#visitForm")[0].reset();
 
 $("#btnReg").prop("disabled", false);
-$("#btnReg").text("방문예약 신청하기");
+$("#btnReg").text("사전 방문 상담 예약하기");
 
 }, function(error){
 
 alert("메일 전송 실패");
 
 $("#btnReg").prop("disabled", false);
-$("#btnReg").text("방문예약 신청하기");
+$("#btnReg").text("사전 방문 상담 예약하기");
 
 });
 
