@@ -462,7 +462,7 @@ caption{overflow:hidden;width:0;height:0;font-size:0;line-height:0;}
 <th>연락처 *</th>
 <td>
 
-<input type="tel" id="phone" name="tel" autocomplete="tel" inputmode="tel" maxlength="13" placeholder="010-1234-5678">
+<input type="tel" id="phone" name="tel" autocomplete="tel" inputmode="tel" maxlength="16" placeholder="010-1234-5678">
 
 </td>
 </tr>
@@ -722,6 +722,9 @@ $("#visit_date").attr("min", today);
 
 function normPhone(v){
 var d=(v||"").replace(/[^0-9]/g,"");
+if(d.indexOf("82")==0 && (d.length==12 || d.length==13)){
+d = d.charAt(2)==="0" ? d.slice(2) : "0"+d.slice(2);
+}
 if(d.length>11) d=d.slice(0,11);
 if(d.length==11) return d.slice(0,3)+"-"+d.slice(3,7)+"-"+d.slice(7);
 if(d.indexOf("02")==0){
