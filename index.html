@@ -56,7 +56,17 @@
 <meta name="twitter:description" content="선착순 동·호 지정계약중-문의 1844.1075">
 <meta name="twitter:image" content="https://prugioeduforet.com/assets/images/og-prugio.jpg">
 
-<meta http-equiv="refresh" content="0; url=www.prugio.com/hb/2025/eduforet/index.html">
+<script>
+/* ===== 첫 화면 이동 (쿼리·해시 유지) =====
+   광고 유입의 utm_*, gclid 등 쿼리와 앵커(#)를 잃지 않고 메인으로 넘긴다.
+   JS가 없으면 바로 위 meta refresh, 그것도 없으면 아래 링크가 동작한다. */
+(function(){
+  var to='www.prugio.com/hb/2025/eduforet/index.html'+(location.search||'')+(location.hash||'');
+  window.eduMoveTo=to;
+  location.replace(to);
+})();
+</script>
+<meta http-equiv="refresh" content="2; url=www.prugio.com/hb/2025/eduforet/index.html">
 
 
 </head>
@@ -65,9 +75,17 @@
 
 <h1 align="center">동래 푸르지오 에듀포레</h1>
 
-<a href="https://prugioeduforet.com/www.prugio.com/hb/2025/eduforet/index.html">
+<a id="move-link" href="https://prugioeduforet.com/www.prugio.com/hb/2025/eduforet/index.html">
 페이지 이동 (사이트 바로가기)
 </a>
+<script>
+/* 링크로 직접 이동하는 경우에도 쿼리·해시를 붙여 둔다. */
+(function(){
+  if(!window.eduMoveTo) return;
+  var a=document.getElementById('move-link');
+  if(a) a.setAttribute('href','https://prugioeduforet.com/'+window.eduMoveTo);
+})();
+</script>
 
 </body>
 
