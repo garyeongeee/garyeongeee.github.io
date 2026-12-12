@@ -3,6 +3,41 @@
 
 <head>
 <meta charset="utf-8">
+<script>
+/* ===== 유입경로 보존 (edu_entry_src) =====
+   어느 페이지로 먼저 들어오든 처음 잡힌 출처(utm_source > 외부 referrer > 인앱 UA)를
+   이 세션에 한 번만 저장해, 관심고객등록·예약 페이지에서도 유입경로가 남게 한다. */
+(function(){
+  try{
+    var K='edu_entry_src';
+    var store=window.sessionStorage;
+    function uaSrc(){
+      var ua=navigator.userAgent||'';
+      if(/KAKAOTALK/i.test(ua))return 'kakaotalk';
+      if(/Daangn|Karrot/i.test(ua))return 'daangn';
+      if(/Instagram/i.test(ua))return 'ig';
+      if(/FBAN|FBAV|FB_IAB/i.test(ua))return 'fb';
+      if(/NAVER/i.test(ua))return 'naver';
+      return '';
+    }
+    window.eduEntryUaSrc=uaSrc;
+    var utm='';
+    try{ utm=(new URLSearchParams(location.search)).get('utm_source')||''; }catch(e){}
+    if(utm){ store.setItem(K,utm); return; }
+    if(store.getItem(K)) return;
+    var src='';
+    if(document.referrer){
+      try{
+        var h=(new URL(document.referrer)).hostname;
+        if(h && h!==location.hostname && h.indexOf('prugioeduforet.com')<0) src=h;
+      }catch(e){}
+    }
+    if(!src) src=uaSrc();
+    if(src) store.setItem(K,src);
+  }catch(e){}
+})();
+</script>
+
 <title>동래 푸르지오 에듀포레</title>
 
 
