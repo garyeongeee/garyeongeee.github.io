@@ -3192,6 +3192,7 @@ function boot(){
   renderChecklist();
 
   consumeSyncHash();
+  window.addEventListener("hashchange", consumeSyncHash);
   renderCloudStatus();
   if(loadSyncCfg()) setTimeout(function(){ cloudPull(false); }, 500);
 }
