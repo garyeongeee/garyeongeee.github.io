@@ -620,6 +620,9 @@ td b{font-weight:700}
   font-family:inherit;font-size:12.5px;font-weight:600;outline:none;
 }
 
+@media (max-width:860px){
+  #addBtnTop{display:none}
+}
 .cust-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:9px}
 @media (min-width:900px){.cust-list{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}}
 .ccard{
@@ -890,7 +893,7 @@ body.on-cust .fab{display:inline-flex}
       <button type="button" class="fpill" data-f="visitTBD">방문일 미정<b id="tbdCnt">0</b></button>
     </div>
     <div class="search-row">
-      <input type="search" id="q" placeholder="이름 · 연락처 뒷자리 · 담당 · 메모 검색" autocomplete="off">
+      <input type="search" id="q" placeholder="이름 · 연락처 · 메모 검색" autocomplete="off">
       <select id="unitFilter" aria-label="평형 필터"><option value="all">전 평형</option></select>
       <button type="button" class="btn primary small" id="addBtnTop" style="min-height:40px;padding:0 14px">+ 고객</button>
     </div>
