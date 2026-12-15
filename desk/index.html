@@ -2843,10 +2843,11 @@ function cloudPull(manual){
       renderCustomers();
       renderChecklist();
       renderSiteSelect();
+      renderBackupInfo();
       cloudLogSave("ok", "불러오기 완료", count);
       setCloudStatus("마지막 동기화 " + hhmm() + " · 고객 " + count + "명", "ok");
       if(manual) toast("불러왔어요 · 새로 " + m.added + "명 · 갱신 " + m.updated + "명" + (removed ? " · 정리 " + removed + "명" : ""));
-      if(m.kept || settingsChanged || m.added) schedulePush();
+      if(m.kept > 0 || settingsChanged) schedulePush();
       return true;
     })
     .catch(function(err){
