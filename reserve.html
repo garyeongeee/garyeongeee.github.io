@@ -102,6 +102,15 @@ h1 span{display:block;font-size:14px;font-weight:600;color:rgba(255,255,255,.62)
 .field input::placeholder{color:#a6b1ab}
 .field input[type=date]{min-height:52px}
 .field input[type=date]::-webkit-date-and-time-value{text-align:left}
+.field select{
+  display:block;width:100%;height:52px;padding:0 40px 0 14px;border:1.5px solid #d8ded9;border-radius:10px;
+  background-color:#fbfcfb;color:#12231d;font-size:16px;font-family:inherit;letter-spacing:-.01em;
+  appearance:none;-webkit-appearance:none;-moz-appearance:none;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233f534b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;background-size:16px 16px;
+}
+.field select.is-empty{color:#a6b1ab}
+.field select:focus{outline:none;border-color:#0f6b51;background-color:#fff;box-shadow:0 0 0 3px rgba(15,107,81,.1)}
 .hint{font-size:12px;color:#7b8a83;margin:6px 0 0}
 
 .agree{display:flex;align-items:flex-start;gap:9px;margin:4px 0 0;padding:13px 14px;background:#f4f7f5;border-radius:10px}
@@ -186,6 +195,23 @@ details.terms .terms-body{max-height:150px;overflow:auto;margin-top:8px;padding:
       <label for="visit_date">방문 희망일</label>
       <input type="date" id="visit_date" name="date">
       <p class="hint">모르시면 비워 두셔도 됩니다.</p>
+    </div>
+
+    <div class="field">
+      <label for="visit_time">방문 희망 시간</label>
+      <select id="visit_time" name="time" class="is-empty" aria-describedby="timeHint">
+        <option value="">시간 선택 (선택)</option>
+        <option value="10:00">10:00</option>
+        <option value="11:00">11:00</option>
+        <option value="12:00">12:00</option>
+        <option value="13:00">13:00</option>
+        <option value="14:00">14:00</option>
+        <option value="15:00">15:00</option>
+        <option value="16:00">16:00</option>
+        <option value="17:00">17:00</option>
+        <option value="18:00">18:00</option>
+      </select>
+      <p class="hint" id="timeHint">모델하우스 운영시간 10:00~18:00 · 모르시면 비워 두셔도 됩니다.</p>
     </div>
 
     <div class="agree">
@@ -292,7 +318,7 @@ details.terms .terms-body{max-height:150px;overflow:auto;margin-top:8px;padding:
   }
 
   var $ = function(id){ return document.getElementById(id); };
-  var nameEl = $('name'), phoneEl = $('phone'), dateEl = $('visit_date'),
+  var nameEl = $('name'), phoneEl = $('phone'), dateEl = $('visit_date'), timeEl = $('visit_time'),
       agreeEl = $('agreeYny'), btn = $('btnReg'), errBox = $('errBox'),
       doneBox = $('doneBox'), form = $('visitForm');
 
@@ -321,6 +347,13 @@ details.terms .terms-body{max-height:150px;overflow:auto;margin-top:8px;padding:
     if(d.length === 8)  return d.slice(0,4)+'-'+d.slice(4);
     return d;
   }
+  /* 방문 희망 시간: 미선택이면 흐린 글씨로 안내 */
+  if(timeEl){
+    var syncTimeStyle = function(){ timeEl.classList.toggle('is-empty', !timeEl.value); };
+    timeEl.addEventListener('change', syncTimeStyle);
+    syncTimeStyle();
+  }
+
   phoneEl.addEventListener('input', function(){
     var v = this.value.replace(/[^0-9-]/g,'');
     if(v !== this.value) this.value = v;
@@ -339,6 +372,7 @@ details.terms .terms-body{max-height:150px;overflow:auto;margin-top:8px;padding:
     var name = (nameEl.value || '').trim();
     var phone = normPhone(phoneEl.value);
     var date = dateEl.value || '';
+    var time = (timeEl && timeEl.value) ? timeEl.value : '미지정';
 
     if(!agreeEl.checked){ showErr('개인정보 수집 및 이용에 동의해 주세요.'); agreeEl.focus(); return; }
     if(name === ''){ showErr('이름을 입력해 주세요.'); nameEl.focus(); return; }
@@ -349,7 +383,7 @@ details.terms .terms-body{max-height:150px;overflow:auto;margin-top:8px;padding:
     btn.textContent = '예약 접수 중…';
 
     /* 1) 구글 시트 저장 (메일 전송 성공 여부와 무관하게 기록) */
-    sendToSheet({ name:name, phone:phone, date:date, time:'미지정', src:sheetSrc(), memo:'' });
+    sendToSheet({ name:name, phone:phone, date:date, time:time, src:sheetSrc(), memo:'' });
 
     /* 2) Google Ads 전환 기록 */
     if(typeof gtag === 'function'){
@@ -361,7 +395,7 @@ details.terms .terms-body{max-height:150px;overflow:auto;margin-top:8px;padding:
     }
 
     /* 3) 예약 메일 발송 (기존 서비스/템플릿과 동일) */
-    var payload = { name:name, phone:phone, date:date, time:'미지정' };
+    var payload = { name:name, phone:phone, date:date, time:time };
     var sending;
     if(typeof emailjs !== 'undefined' && emailjs.send){
       sending = emailjs.send('wake2023','template_dqygmmd',payload);

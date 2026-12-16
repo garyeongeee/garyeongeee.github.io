@@ -483,7 +483,7 @@ caption{overflow:hidden;width:0;height:0;font-size:0;line-height:0;}
 <form id="visitForm">
 
 <center><h3>모델하우스 사전 방문 상담 예약</h3>
-<p class="reserve_hint">이름 · 연락처 · 방문 희망일만 입력하시면 예약이 접수됩니다.</p>
+<p class="reserve_hint">이름 · 연락처 · 방문 희망일만 입력하시면 예약이 접수됩니다. (방문 희망 시간은 선택)</p>
 
 <table class="reserve_table">
 
@@ -507,6 +507,24 @@ caption{overflow:hidden;width:0;height:0;font-size:0;line-height:0;}
 <th>방문 희망일 </th>
 <td>
 <input type="date" id="visit_date">
+</td>
+</tr>
+
+<tr>
+<th>방문 희망 시간</th>
+<td>
+<select id="visit_time" aria-label="방문 희망 시간 (선택)">
+<option value="">시간 선택 (선택)</option>
+<option value="10:00">10:00</option>
+<option value="11:00">11:00</option>
+<option value="12:00">12:00</option>
+<option value="13:00">13:00</option>
+<option value="14:00">14:00</option>
+<option value="15:00">15:00</option>
+<option value="16:00">16:00</option>
+<option value="17:00">17:00</option>
+<option value="18:00">18:00</option>
+</select>
 </td>
 </tr>
 
@@ -638,7 +656,8 @@ width:100%;
 }
 
 #visit_time{
-width:120px;
+width:100%;
+max-width:180px;
 }
 
 }
