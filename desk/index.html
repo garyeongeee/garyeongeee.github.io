@@ -2815,7 +2815,7 @@ function applyTombs(siteId){
 
 /* ── 고객 병합 (수정 시각 기준) ───────────── */
 function normalizeCustomer(c, cid){
-  var stage = (c.stage === "contract" || c.stage === "other") ? c.stage : "interest";
+  var stage = normStage(c.stage);
   return {
     id: cid,
     stage: stage,
@@ -2823,7 +2823,9 @@ function normalizeCustomer(c, cid){
     phone: normPhone(c.phone || ""),
     unit: c.unit ? String(c.unit) : "",
     staff: c.staff ? String(c.staff) : "내 고객",
+    nextDate: (c.nextDate && /^\d{4}-\d{2}-\d{2}$/.test(String(c.nextDate))) ? String(c.nextDate) : "",
     visit: c.visit ? String(c.visit) : "",
+    logs: Array.isArray(c.logs) ? c.logs.filter(function(l){ return l && (l.date || l.note); }).map(function(l){ return { date: String(l.date || ""), note: String(l.note || "") }; }) : [],
     memo: c.memo ? String(c.memo) : "",
     updatedAt: Number(c.updatedAt) || Date.now()
   };
@@ -2844,6 +2846,8 @@ function mergeIncoming(siteId, incoming){
     if(prev){
       if((Number(prev.updatedAt) || 0) >= item.updatedAt){ res.kept++; return; }
       if(prev.createdAt) item.createdAt = prev.createdAt;
+      if(!Array.isArray(c.logs) && Array.isArray(prev.logs) && prev.logs.length) item.logs = prev.logs;
+      if(!c.nextDate && prev.nextDate) item.nextDate = prev.nextDate;
       saveCustomer(siteId, item);
       existingMap[cid] = item;
       res.updated++;
@@ -2884,7 +2888,9 @@ function buildExport(){
     copy.customers = loadCustomers(s.id).map(function(c){
       return {
         id: c.id, stage: c.stage, name: c.name, phone: c.phone, unit: c.unit,
-        staff: c.staff, visit: c.visit, memo: c.memo, updatedAt: c.updatedAt
+        staff: c.staff, visit: c.visit, nextDate: c.nextDate || "",
+        logs: Array.isArray(c.logs) ? c.logs : [],
+        memo: c.memo, updatedAt: c.updatedAt
       };
     });
     copy.deleted = loadTombs(s.id).map(function(t){ return { id: t.id, at: t.at }; });
@@ -3237,7 +3243,9 @@ function cloudPush(manual){
     customers: loadCustomers(site.id).map(function(c){
       return {
         id: c.id, stage: c.stage, name: c.name, phone: c.phone, unit: c.unit,
-        staff: c.staff, visit: c.visit, memo: c.memo, updatedAt: c.updatedAt
+        staff: c.staff, visit: c.visit, nextDate: c.nextDate || "",
+        logs: Array.isArray(c.logs) ? c.logs : [],
+        memo: c.memo, updatedAt: c.updatedAt
       };
     }),
     deleted: loadTombs(site.id).map(function(t){ return { id: t.id, at: t.at }; })
