@@ -88,6 +88,19 @@ h1{margin:0 0 8px;font-size:24px;line-height:1.32;font-weight:800;color:#fff;let
 h1 span{display:block;font-size:14px;font-weight:600;color:rgba(255,255,255,.62);margin-top:8px;letter-spacing:-.01em}
 .rule{width:34px;height:2px;background:#eccd90;margin:16px 0 18px}
 
+/* ── 상단 핵심 안내 배너 ── */
+.hl{margin:0 0 18px;padding:14px 16px 13px;border:1px solid rgba(236,205,144,.45);border-radius:14px;background:rgba(236,205,144,.09)}
+.hl ul{margin:0;padding:0;list-style:none}
+.hl li{display:flex;align-items:flex-start;gap:8px;margin:0 0 8px;font-size:14.5px;font-weight:800;line-height:1.4;color:#fff;letter-spacing:-.02em}
+.hl li:last-child{margin-bottom:0}
+.hl li::before{flex:0 0 auto;width:17px;height:17px;margin-top:2px;border-radius:50%;background:#eccd90;content:'';background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d3a2c' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='4,12.5 9.5,18 20,6.5'/%3E%3C/svg%3E");background-size:11px 11px;background-position:center;background-repeat:no-repeat}
+.hl li em{font-style:normal;color:#eccd90}
+
+/* ── 현장 사진 ── */
+.photo{margin:18px 0 0}
+.photo img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid rgba(255,255,255,.14)}
+.photo figcaption{margin:7px 2px 0;font-size:11.5px;line-height:1.5;color:rgba(255,255,255,.5)}
+
 /* ── 폼 카드 ── */
 .card{background:#fff;border-radius:16px;padding:20px 18px 18px;color:#1b2a24;box-shadow:0 12px 30px rgba(0,0,0,.22)}
 .field{margin-bottom:14px}
@@ -180,6 +193,14 @@ details.terms .terms-body{max-height:150px;overflow:auto;margin-top:8px;padding:
   </h1>
   <div class="rule"></div>
 
+  <div class="hl" role="note" aria-label="핵심 안내">
+    <ul>
+      <li><em>12/21(월)</em> 모델하우스 폐관</li>
+      <li><em>12/19(토)~20(일)</em> 사전 예약 부부 방문 상담 · 코스트코 연간회원권 증정</li>
+      <li>계약금 <em>500만 원 정액제</em></li>
+    </ul>
+  </div>
+
   <form id="visitForm" class="card" novalidate>
     <div class="field">
       <label for="name">이름 <em>*</em></label>
@@ -245,6 +266,16 @@ details.terms .terms-body{max-height:150px;overflow:auto;margin-top:8px;padding:
   <div class="benefit">
     <p>12/19(토)~20(일) 부부 방문 상담 고객께는 <b>코스트코 연간 회원권</b>을 증정합니다.<br>모델하우스는 <b>12월 21일</b>까지 운영합니다.</p>
   </div>
+
+  <figure class="photo">
+    <img src="/assets/images/reserve_landscaping.jpg" alt="동래 푸르지오 에듀포레 조경 투시도" loading="lazy" width="1200" height="702">
+    <figcaption>단지 내 조경 투시도 — 동래 푸르지오 에듀포레</figcaption>
+  </figure>
+
+  <figure class="photo">
+    <img src="/assets/images/reserve_map.jpg" alt="동래 푸르지오 에듀포레 입지환경도" loading="lazy" width="1100" height="1033">
+    <figcaption>입지환경도 — 명장공원·온천천 수변·4호선 명장역 인접</figcaption>
+  </figure>
 
   <a class="more" href="index.html">동래 푸르지오 에듀포레 단지·평면도 자세히 보기 <span>→</span></a>
   <p class="sublink"><a href="/www.prugio.com/hb/2025/eduforet/pages/location.html">오시는 길</a></p>
@@ -408,6 +439,8 @@ details.terms .terms-body{max-height:150px;overflow:auto;margin-top:8px;padding:
       doneBox.classList.add('on');
       window.scrollTo({top:0, behavior:'smooth'});
       if(typeof gtag === 'function'){ gtag('event','generate_lead',{ method:'reserve_page' }); }
+      /* Meta Pixel 리드 전환 (픽셀 설치 후 활성화) */
+      if(typeof fbq === 'function'){ fbq('track', 'Lead', { content_name: 'modelhouse_visit_reserve' }); }
     }, function(){
       btn.disabled = false;
       btn.textContent = '사전 방문 상담 예약하기';
