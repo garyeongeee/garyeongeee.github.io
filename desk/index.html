@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<title>김실장 분양 데스크</title>
+<title>김실장 업무 데스크</title>
 <style>
 :root{
   --paper:#F2EEE4;
@@ -887,7 +887,7 @@ body.on-cust .fab{display:inline-flex}
       <path d="M2.2 9.9h1.4M20.4 9.9h1.4" stroke="currentColor" stroke-width="1"/>
     </svg>
     <div class="hd-t">
-      <span class="hd-eyebrow" id="hBrand">분양하는 김실장</span>
+      <span class="hd-eyebrow" id="hBrand">김실장 업무 데스크</span>
       <span class="hd-name" id="hSite">동래 푸르지오 에듀포레</span>
     </div>
     <div class="dday" id="ddayBox">
@@ -2134,9 +2134,9 @@ function applySettings(){
   var site = activeSite();
   var phone = normPhone(site.phone);
 
-  $("hBrand").textContent = site.brand || "분양 데스크";
+  $("hBrand").textContent = "김실장 업무 데스크";
   $("hSite").textContent = site.name || "현장 이름 없음";
-  document.title = (site.brand ? site.brand + " · " : "") + "분양 데스크";
+  document.title = "김실장 업무 데스크" + (site.name ? " · " + site.name : "");
 
   var dd = dayDiff(site.closeDate);
   var ddayBox = $("ddayBox");
