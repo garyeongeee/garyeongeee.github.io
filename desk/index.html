@@ -874,6 +874,70 @@ body.on-cust .fab{display:inline-flex}
 .log-add-row input[type="text"]{flex:1;min-width:0;min-height:44px;padding:4px 8px;font-size:15px}
 .c-actions{display:flex;gap:6px;align-items:center;flex-wrap:nowrap;flex:none;margin-left:auto}
 .c-logbtn{appearance:none;border:1px solid var(--gold-line);background:rgba(198,162,100,.12);color:var(--ink);border-radius:8px;padding:8px 11px;min-height:44px;font-size:13.5px;font-weight:700;cursor:pointer}
+
+/* ═══════════ 06 · 부산 분양소식 전체 ═══════════ */
+.bn-grp{
+  display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;
+  margin:18px 2px 8px;font-size:16.5px;font-weight:800;letter-spacing:-.01em;
+  color:var(--ink);line-height:1.35;
+}
+.bn-grp i{
+  font-style:normal;font-family:"Barlow Condensed",sans-serif;
+  font-size:14px;font-weight:700;color:var(--gold);
+  border:1px solid var(--gold-line);border-radius:2px;
+  padding:0 5px;line-height:19px;
+}
+.bn-grp em{font-style:normal;font-size:13px;font-weight:600;color:var(--ink-3);letter-spacing:0}
+.bn-list{display:grid;grid-template-columns:1fr;gap:8px}
+@media (min-width:900px){.bn-list{grid-template-columns:1fr 1fr}}
+.bn-item{
+  background:var(--card);border:1px solid var(--line);border-radius:11px;
+  padding:12px 13px;box-shadow:var(--shadow);min-width:0;
+}
+.bn-h{display:flex;align-items:flex-start;gap:8px;min-width:0}
+.bn-no{
+  flex:none;font-family:"Barlow Condensed",sans-serif;font-size:14px;font-weight:700;
+  color:var(--gold);border:1px solid var(--gold-line);border-radius:2px;
+  min-width:22px;padding:0 5px;line-height:20px;text-align:center;
+}
+.bn-name{
+  flex:1;min-width:0;font-size:16.5px;font-weight:800;line-height:1.35;
+  letter-spacing:-.01em;color:var(--ink);overflow-wrap:anywhere;
+}
+.bn-rows{margin:8px 0 0;padding:0}
+.bn-r{
+  display:flex;gap:9px;padding:6px 0;border-top:1px solid var(--line-soft);
+  font-size:16px;line-height:1.5;min-width:0;
+}
+.bn-r dt{
+  flex:none;width:44px;font-size:13px;font-weight:700;color:var(--ink-3);
+  letter-spacing:.01em;padding-top:2px;
+}
+.bn-r dd{margin:0;flex:1;min-width:0;color:var(--ink);overflow-wrap:anywhere}
+.bn-r dd b{font-weight:700;color:var(--ink)}
+.bn-sub{
+  display:flex;align-items:center;gap:7px;
+  font-size:14px;font-weight:700;letter-spacing:-.01em;color:var(--ink-2);
+  margin:13px 2px 6px;
+}
+.bn-sub::after{content:"";flex:1;height:1px;background:var(--line-soft)}
+.bn-minis{
+  list-style:none;margin:0;padding:0;
+  display:grid;grid-template-columns:1fr;gap:6px;
+}
+@media (min-width:640px){.bn-minis{grid-template-columns:1fr 1fr}}
+.bn-mini{
+  display:flex;gap:8px;align-items:flex-start;min-width:0;
+  background:var(--card);border:1px solid var(--line);border-radius:9px;
+  padding:9px 11px;box-shadow:var(--shadow);
+}
+.bn-mno{
+  flex:none;font-family:"Barlow Condensed",sans-serif;font-size:14px;font-weight:700;
+  color:var(--gold);min-width:19px;line-height:1.55;
+}
+.bn-mt{flex:1;min-width:0}
+.bn-mt b{display:block;font-size:16px;font-weight:700;line-height:1.4;letter-spacing:-.01em;overflow-wrap:anywhere}
+.bn-mt span{display:block;font-size:13.5px;color:var(--ink-3);margin-top:1px;line-height:1.4;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -1361,6 +1425,175 @@ body.on-cust .fab{display:inline-flex}
           <div class="row"><dt>"미달이면 안 팔린 거?"</dt><dd>2025.12 시장 침체 + 분양가 논란. 그 결과 <b>지금은 경쟁 없이 동·호·층 선택 + 500만 원 조건</b>. 동래구 다른 단지도 대부분 미달.</dd></div>
         </dl>
       </div>
+    </div>
+
+    <div class="wide">
+      <div class="sec" aria-label="06 · 부산 분양소식 전체 (2026.12.20 기준)"><i>06</i><b>부산 분양소식 전체 (2026.12.20 기준)</b></div>
+
+      <div class="card tight">
+        <div class="pills">
+          <span class="pill gold"><b>총 28곳</b></span>
+          <span class="pill">청약 접수 예정·진행 <b>7곳</b></span>
+          <span class="pill">최근 마감·계약·무순위 <b>5곳</b></span>
+          <span class="pill">2027 분양예정 <b>16곳</b></span>
+        </div>
+        <p class="tiny">2026.12.20 기준 청약홈 공고·부산 분양소식 28곳을 ① 청약 접수 예정·진행 ② 11~12월 최근 마감·계약·무순위 결과 ③ 2027년 분양예정(공고 전) 세 그룹으로 정리했습니다.</p>
+      </div>
+
+      <h3 class="bn-grp"><i>1</i>청약 접수 예정·진행 <em>12월 말, 청약홈 기준 · 7곳</em></h3>
+      <div class="bn-list">
+
+        <article class="bn-item">
+          <div class="bn-h"><span class="bn-no">1</span><b class="bn-name">e편한세상 센텀 리버루체</b></div>
+          <dl class="bn-rows">
+            <div class="bn-r"><dt>위치</dt><dd>해운대 반여동 · 민영 259세대</dd></div>
+            <div class="bn-r"><dt>가격</dt><dd>47~84㎡ 4억 9,930만~8억 9,020만</dd></div>
+            <div class="bn-r"><dt>일정</dt><dd><b>특공 12/21 · 1순위 12/22</b> · 발표 12/30 · 입주 2029.07</dd></div>
+          </dl>
+        </article>
+
+        <article class="bn-item">
+          <div class="bn-h"><span class="bn-no">2</span><b class="bn-name">대신 해모로 클래시움</b></div>
+          <dl class="bn-rows">
+            <div class="bn-r"><dt>위치</dt><dd>서구 서대신동 · 민영 258세대</dd></div>
+            <div class="bn-r"><dt>가격</dt><dd>59~84㎡ 5억 8,200만~7억 7,400만</dd></div>
+            <div class="bn-r"><dt>일정</dt><dd><b>특공 12/21 · 1순위 12/22</b> · 발표 12/30 · 입주 2029.03</dd></div>
+          </dl>
+        </article>
+
+        <article class="bn-item">
+          <div class="bn-h"><span class="bn-no">3</span><b class="bn-name">양정엘리온</b></div>
+          <dl class="bn-rows">
+            <div class="bn-r"><dt>위치</dt><dd>부산진구 양정동 · 민영 70세대</dd></div>
+            <div class="bn-r"><dt>가격</dt><dd>59㎡ 5억 145만</dd></div>
+            <div class="bn-r"><dt>일정</dt><dd><b>특공 12/21 · 1순위 12/22</b> · 발표 12/31 · 입주 2027.03</dd></div>
+          </dl>
+        </article>
+
+        <article class="bn-item">
+          <div class="bn-h"><span class="bn-no">4</span><b class="bn-name">부경경마공원역 대방 디에트르 더리버(AP1BL)</b></div>
+          <dl class="bn-rows">
+            <div class="bn-r"><dt>위치</dt><dd>강서구 범방동 · 공공지원민간임대 75세대</dd></div>
+            <div class="bn-r"><dt>가격</dt><dd>보증금 1억 9,380만~1억 9,522만</dd></div>
+            <div class="bn-r"><dt>일정</dt><dd><b>접수 12/21~22</b></dd></div>
+          </dl>
+        </article>
+
+        <article class="bn-item">
+          <div class="bn-h"><span class="bn-no">5</span><b class="bn-name">두산위브더제니스 센트럴 사하</b></div>
+          <dl class="bn-rows">
+            <div class="bn-r"><dt>위치</dt><dd>사하구 장림동 · 무순위 1세대</dd></div>
+            <div class="bn-r"><dt>가격</dt><dd>84㎡ 4억 6,000만</dd></div>
+            <div class="bn-r"><dt>일정</dt><dd><b>접수 12/22</b> · 발표 12/28 · 입주 2027.01</dd></div>
+          </dl>
+        </article>
+
+        <article class="bn-item">
+          <div class="bn-h"><span class="bn-no">6</span><b class="bn-name">괴정역 푸르지오 더 센트럴</b></div>
+          <dl class="bn-rows">
+            <div class="bn-r"><dt>위치</dt><dd>사하구 괴정동 · 민영 228세대[일반 103·특공 125]</dd></div>
+            <div class="bn-r"><dt>가격</dt><dd>59㎡ 5억 5,300만~5억 6,300만</dd></div>
+            <div class="bn-r"><dt>일정</dt><dd><b>특공 12/28 · 1순위 12/29</b> · 발표 2027.1.7 · 입주 2030.02</dd></div>
+          </dl>
+        </article>
+
+        <article class="bn-item">
+          <div class="bn-h"><span class="bn-no">7</span><b class="bn-name">중동 경남아너스빌 잔여세대</b></div>
+          <dl class="bn-rows">
+            <div class="bn-r"><dt>위치</dt><dd>해운대 중동 · LH 선착순 8세대</dd></div>
+            <div class="bn-r"><dt>일정</dt><dd><b>~12/23 마감</b></dd></div>
+          </dl>
+        </article>
+
+      </div>
+
+      <h3 class="bn-grp"><i>2</i>11~12월 최근 마감·계약·무순위 결과 <em>5곳</em></h3>
+      <div class="bn-list">
+
+        <article class="bn-item">
+          <div class="bn-h"><span class="bn-no">1</span><b class="bn-name">일광 THE S</b></div>
+          <dl class="bn-rows">
+            <div class="bn-r"><dt>위치</dt><dd>기장 일광읍 · 1,968세대</dd></div>
+            <div class="bn-r"><dt>가격</dt><dd>9억 7,000만~41억</dd></div>
+            <div class="bn-r"><dt>결과</dt><dd><b>1순위 미달 0.13:1[최고 0.41:1]</b></dd></div>
+            <div class="bn-r"><dt>일정</dt><dd>계약 12/28~30</dd></div>
+          </dl>
+        </article>
+
+        <article class="bn-item">
+          <div class="bn-h"><span class="bn-no">2</span><b class="bn-name">연산역 수자인 센트리오</b></div>
+          <dl class="bn-rows">
+            <div class="bn-r"><dt>위치</dt><dd>연제 연산동 · 139세대</dd></div>
+            <div class="bn-r"><dt>가격</dt><dd>6억 5,357만~9억 1,562만</dd></div>
+            <div class="bn-r"><dt>결과</dt><dd><b>미달 0.15:1</b></dd></div>
+            <div class="bn-r"><dt>일정</dt><dd>계약 12/21~23</dd></div>
+          </dl>
+        </article>
+
+        <article class="bn-item">
+          <div class="bn-h"><span class="bn-no">3</span><b class="bn-name">연산 센텀 월드메르디앙</b></div>
+          <dl class="bn-rows">
+            <div class="bn-r"><dt>위치</dt><dd>연제 연산동 · 무순위 10세대</dd></div>
+            <div class="bn-r"><dt>가격</dt><dd>4억 2,316만</dd></div>
+            <div class="bn-r"><dt>일정</dt><dd>계약 12/22</dd></div>
+          </dl>
+        </article>
+
+        <article class="bn-item">
+          <div class="bn-h"><span class="bn-no">4</span><b class="bn-name">호반써밋 초량</b></div>
+          <dl class="bn-rows">
+            <div class="bn-r"><dt>위치</dt><dd>동구 초량3동 · 236세대</dd></div>
+            <div class="bn-r"><dt>가격</dt><dd>59~84㎡ 5억 4,820만~7억 4,680만</dd></div>
+            <div class="bn-r"><dt>결과</dt><dd><b>1순위 평균 0.70:1[최고 1.27:1·3타입 미달]</b></dd></div>
+            <div class="bn-r"><dt>일정</dt><dd>계약 12/14~16 마감</dd></div>
+          </dl>
+        </article>
+
+        <article class="bn-item">
+          <div class="bn-h"><span class="bn-no">5</span><b class="bn-name">더샵 트리센트(조합원 자격상실분)</b></div>
+          <dl class="bn-rows">
+            <div class="bn-r"><dt>위치</dt><dd>남구 문현동 · 103세대</dd></div>
+            <div class="bn-r"><dt>가격</dt><dd>59~84㎡ 6억 2,800만~8억 4,900만</dd></div>
+            <div class="bn-r"><dt>결과</dt><dd><b>1순위 평균 27.07:1[최고 32.04:1]</b></dd></div>
+            <div class="bn-r"><dt>일정</dt><dd>계약 12/13~15 마감</dd></div>
+          </dl>
+        </article>
+
+      </div>
+
+      <h3 class="bn-grp"><i>3</i>2027년 부산 주요 분양예정 <em>공고 전 · 16곳</em></h3>
+
+      <div class="bn-sub">1월 예정 (2곳)</div>
+      <ol class="bn-minis">
+        <li class="bn-mini"><span class="bn-mno">1</span><div class="bn-mt"><b>더샵 아시아드 엘포르타</b><span>연제구 · 999세대</span></div></li>
+        <li class="bn-mini"><span class="bn-mno">2</span><div class="bn-mt"><b>청룡1 재건축</b><span>금정구 청룡동 · 278세대</span></div></li>
+      </ol>
+
+      <div class="bn-sub">2월·1분기 예정 (3곳)</div>
+      <ol class="bn-minis">
+        <li class="bn-mini"><span class="bn-mno">3</span><div class="bn-mt"><b>거제2지역주택조합</b><span>연제 거제동</span></div></li>
+        <li class="bn-mini"><span class="bn-mno">4</span><div class="bn-mt"><b>에코델타시티 29BL</b><span>강서구</span></div></li>
+        <li class="bn-mini"><span class="bn-mno">5</span><div class="bn-mt"><b>더 다이너스티 가야(가야1구역)</b><span>부산진구 · 현대산개·대우 · 1,943세대</span></div></li>
+      </ol>
+
+      <div class="bn-sub">3월~하반기 예정 (5곳)</div>
+      <ol class="bn-minis">
+        <li class="bn-mini"><span class="bn-mno">6</span><div class="bn-mt"><b>대연동 협성휴포레</b><span>남구 · 2027.03</span></div></li>
+        <li class="bn-mini"><span class="bn-mno">7</span><div class="bn-mt"><b>남천 화목타운</b><span>수영구 · 286세대 · 2027.03</span></div></li>
+        <li class="bn-mini"><span class="bn-mno">8</span><div class="bn-mt"><b>수안1 재건축</b><span>동래구 · GS건설 · 710세대 · 2027.07</span></div></li>
+        <li class="bn-mini"><span class="bn-mno">9</span><div class="bn-mt"><b>부산온천2차 가로주택</b><span>동래구 · 2027.09</span></div></li>
+        <li class="bn-mini"><span class="bn-mno">10</span><div class="bn-mt"><b>안락동 동래트루엘</b><span>동래구 · 2027.11</span></div></li>
+      </ol>
+
+      <div class="bn-sub">2027년 중 대단지(공고 전) (6곳)</div>
+      <ol class="bn-minis">
+        <li class="bn-mini"><span class="bn-mno">11</span><div class="bn-mt"><b>시민공원 촉진3구역</b><span>부산진구 · DL이앤씨 · 3,545세대 · 착공</span></div></li>
+        <li class="bn-mini"><span class="bn-mno">12</span><div class="bn-mt"><b>오티에르 시티즌파크 촉진2-1</b><span>부산진구 · 포스코이앤씨 · 1,902세대</span></div></li>
+        <li class="bn-mini"><span class="bn-mno">13</span><div class="bn-mt"><b>문현3 재개발</b><span>남구 · 2,466세대</span></div></li>
+        <li class="bn-mini"><span class="bn-mno">14</span><div class="bn-mt"><b>범천1-1구역</b><span>부산진구 · 1,323세대</span></div></li>
+        <li class="bn-mini"><span class="bn-mno">15</span><div class="bn-mt"><b>힐스테이트 루센츠 반여3-1</b><span>해운대 · 현대건설 · 811세대</span></div></li>
+        <li class="bn-mini"><span class="bn-mno">16</span><div class="bn-mt"><b>래미안 명륜역 마크더스위트</b><span>동래 · 504[일반 87]세대</span></div></li>
+      </ol>
     </div>
 
   </div>
