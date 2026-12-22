@@ -1596,15 +1596,6 @@ footer{padding:44px 0 40px;background:var(--ivory-2);border-top:1px solid var(--
     searchTimer = setTimeout(function(){ state.q = newsSearch.value || ''; applyNews(); }, 90);
   });
   applyNews();
-      });
-    })(tabs[t]);
-  }
-  var searchTimer = null;
-  newsSearch.addEventListener('input', function(){
-    clearTimeout(searchTimer);
-    searchTimer = setTimeout(function(){ state.q = newsSearch.value || ''; renderNews(); }, 90);
-  });
-  renderNews();
 
   /* ===================== FLOATING CTA ===================== */
   var floatCta = $('floatCta'), calcSec = $('calc');
