@@ -299,12 +299,12 @@ form.lead-form{margin-top:28px}
 .field.has-err input,.field.has-err select{border-color:#b85c48}
 .field.has-err .err{display:block}
 .consent{margin-top:22px;padding-top:20px;border-top:1px solid var(--line-soft)}
-.consent-row{display:flex;align-items:flex-start;gap:12px}
-.consent-row input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--charcoal);cursor:pointer}
-.consent-row label{font-size:15.5px;font-weight:600;color:var(--charcoal);line-height:1.5;cursor:pointer}
+.consent-row{display:flex;align-items:center;gap:12px}
+.consent-row input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--charcoal);cursor:pointer}
+.consent-row label{font-size:15.5px;font-weight:600;color:var(--charcoal);line-height:1.5;cursor:pointer;display:flex;align-items:center;min-height:44px}
 .consent-row label .req{color:var(--gold-deep)}
 .privacy-toggle{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-left:34px;padding:0 4px;background:none;border:0;font-size:14px;font-weight:500;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
-.privacy-toggle .caret{transition:transform .2s;font-size:12px}
+.privacy-toggle .caret{transition:transform .2s;font-size:13px}
 .privacy-toggle[aria-expanded="true"] .caret{transform:rotate(180deg)}
 .privacy-detail{display:none;margin:2px 0 0 34px;padding:16px 18px;background:rgba(233,220,199,.32);border:1px solid var(--line-soft);font-size:14px;line-height:1.7;color:var(--ink)}
 .privacy-detail.is-open{display:block}
@@ -384,7 +384,7 @@ form.lead-form{margin-top:28px}
 .guide-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:52px;align-items:start}
 .sub-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:14px}
 .sub-head h3{font-size:21px;font-weight:800}
-.sub-head .k{font-family:"Cormorant Garamond",serif;font-size:14px;letter-spacing:.18em;color:var(--gold);font-weight:600;text-transform:uppercase}
+.sub-head .k{font-family:"Cormorant Garamond",serif;font-size:14px;letter-spacing:.18em;color:var(--gold);font-weight:600;text-transform:uppercase;display:inline-flex;align-items:center;min-height:44px}
 .posts{list-style:none;margin:0;padding:0;border-top:1px solid var(--charcoal)}
 .posts li{border-bottom:1px solid var(--line-soft)}
 .posts a{display:block;padding:22px 0;transition:padding-left .2s}
@@ -465,7 +465,7 @@ form.lead-form{margin-top:28px}
 .faq-a{padding:0 4px 26px 46px;font-size:16px;line-height:1.8;color:var(--ink)}
 .faq-a p{margin:0}
 .faq-foot{margin-top:20px;font-size:14px;color:var(--muted)}
-.faq-foot a{color:var(--gold-deep);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.faq-foot a{color:var(--gold-deep);font-weight:600;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:10px 2px;margin:-10px 0}
 
 /* ---------- blog banner ---------- */
 .blog-banner{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:22px;padding:20px 22px;background:rgba(233,220,199,.36);border:1px solid rgba(154,122,72,.35);border-radius:2px}
@@ -530,6 +530,8 @@ footer{padding:44px 0 40px;background:var(--ivory-2);border-top:1px solid var(--
   .lead-card::after{left:24px;right:24px}
 }
 @media (max-width:760px){
+  .eyebrow{letter-spacing:.1em;flex-wrap:wrap;row-gap:2px}
+  .eyebrow .ko{white-space:nowrap}
   .score-tables{grid-template-columns:1fr}
   .score-table{padding:18px 16px 10px}
   .criteria-note{padding:20px 18px}
@@ -1223,7 +1225,7 @@ footer{padding:44px 0 40px;background:var(--ivory-2);border-top:1px solid var(--
   document.documentElement.classList.add('js');
 
   /* ===================== DATA ===================== */
-  var NEWS = [{"cat":"closing","name":"e편한세상 센텀 리버루체","rows":[["위치","해운대 반여동 · 민영 259세대"],["가격","47~84㎡ 4억 9,930만~8억 9,020만"],["일정","특공 12/21 · 1순위 12/22 · 발표 12/30 · 입주 2029.07"]]},{"cat":"closing","name":"대신 해모로 클래시움","rows":[["위치","서구 서대신동 · 민영 258세대"],["가격","59~84㎡ 5억 8,200만~7억 7,400만"],["일정","특공 12/21 · 1순위 12/22 · 발표 12/30 · 입주 2029.03"]]},{"cat":"closing","name":"양정엘리온","rows":[["위치","부산진구 양정동 · 민영 70세대"],["가격","59㎡ 5억 145만"],["일정","특공 12/21 · 1순위 12/22 · 발표 12/31 · 입주 2027.03"]]},{"cat":"closing","name":"부경경마공원역 대방 디에트르 더리버(AP1BL)","rows":[["위치","강서구 범방동 · 공공지원민간임대 75세대"],["가격","보증금 1억 9,380만~1억 9,522만"],["일정","접수 12/21~22"]]},{"cat":"closing","name":"두산위브더제니스 센트럴 사하","rows":[["위치","사하구 장림동 · 무순위 1세대"],["가격","84㎡ 4억 6,000만"],["일정","접수 12/22 · 발표 12/28 · 입주 2027.01"]]},{"cat":"closing","name":"괴정역 푸르지오 더 센트럴","rows":[["위치","사하구 괴정동 · 민영 228세대[일반 103·특공 125]"],["가격","59㎡ 5억 5,300만~5억 6,300만"],["일정","특공 12/28 · 1순위 12/29 · 발표 2027.1.7 · 입주 2030.02"]]},{"cat":"closing","name":"중동 경남아너스빌 잔여세대","rows":[["위치","해운대 중동 · LH 선착순 8세대"],["일정","~12/23 마감"]]},{"cat":"recent","name":"일광 THE S","rows":[["위치","기장 일광읍 · 1,968세대"],["가격","9억 7,000만~41억"],["결과","1순위 미달 0.13:1[최고 0.41:1]"],["일정","계약 12/28~30"]]},{"cat":"recent","name":"연산역 수자인 센트리오","rows":[["위치","연제 연산동 · 139세대"],["가격","6억 5,357만~9억 1,562만"],["결과","미달 0.15:1"],["일정","계약 12/21~23"]]},{"cat":"recent","name":"연산 센텀 월드메르디앙","rows":[["위치","연제 연산동 · 무순위 10세대"],["가격","4억 2,316만"],["일정","계약 12/22"]]},{"cat":"recent","name":"호반써밋 초량","rows":[["위치","동구 초량3동 · 236세대"],["가격","59~84㎡ 5억 4,820만~7억 4,680만"],["결과","1순위 평균 0.70:1[최고 1.27:1·3타입 미달]"],["일정","계약 12/14~16 마감"]]},{"cat":"recent","name":"더샵 트리센트(조합원 자격상실분)","rows":[["위치","남구 문현동 · 103세대"],["가격","59~84㎡ 6억 2,800만~8억 4,900만"],["결과","1순위 평균 27.07:1[최고 32.04:1]"],["일정","계약 12/13~15 마감"]]},{"cat":"plan2027","name":"더샵 아시아드 엘포르타","meta":"연제구 · 999세대","sub":"1월 예정 (2곳)"},{"cat":"plan2027","name":"청룡1 재건축","meta":"금정구 청룡동 · 278세대","sub":"1월 예정 (2곳)"},{"cat":"plan2027","name":"거제2지역주택조합","meta":"연제 거제동","sub":"2월·1분기 예정 (3곳)"},{"cat":"plan2027","name":"에코델타시티 29BL","meta":"강서구","sub":"2월·1분기 예정 (3곳)"},{"cat":"plan2027","name":"더 다이너스티 가야(가야1구역)","meta":"부산진구 · 현대산개·대우 · 1,943세대","sub":"2월·1분기 예정 (3곳)"},{"cat":"plan2027","name":"대연동 협성휴포레","meta":"남구 · 2027.03","sub":"3월~하반기 예정 (5곳)"},{"cat":"plan2027","name":"남천 화목타운","meta":"수영구 · 286세대 · 2027.03","sub":"3월~하반기 예정 (5곳)"},{"cat":"plan2027","name":"수안1 재건축","meta":"동래구 · GS건설 · 710세대 · 2027.07","sub":"3월~하반기 예정 (5곳)"},{"cat":"plan2027","name":"부산온천2차 가로주택","meta":"동래구 · 2027.09","sub":"3월~하반기 예정 (5곳)"},{"cat":"plan2027","name":"안락동 동래트루엘","meta":"동래구 · 2027.11","sub":"3월~하반기 예정 (5곳)"},{"cat":"plan2027","name":"시민공원 촉진3구역","meta":"부산진구 · DL이앤씨 · 3,545세대 · 착공","sub":"2027년 중 대단지(공고 전) (6곳)"},{"cat":"plan2027","name":"오티에르 시티즌파크 촉진2-1","meta":"부산진구 · 포스코이앤씨 · 1,902세대","sub":"2027년 중 대단지(공고 전) (6곳)"},{"cat":"plan2027","name":"문현3 재개발","meta":"남구 · 2,466세대","sub":"2027년 중 대단지(공고 전) (6곳)"},{"cat":"plan2027","name":"범천1-1구역","meta":"부산진구 · 1,323세대","sub":"2027년 중 대단지(공고 전) (6곳)"},{"cat":"plan2027","name":"힐스테이트 루센츠 반여3-1","meta":"해운대 · 현대건설 · 811세대","sub":"2027년 중 대단지(공고 전) (6곳)"},{"cat":"plan2027","name":"래미안 명륜역 마크더스위트","meta":"동래 · 504[일반 87]세대","sub":"2027년 중 대단지(공고 전) (6곳)"}];
+  var NEWS = [{"cat":"closing","name":"e편한세상 센텀 리버루체","rows":[["위치","해운대 반여동 · 민영 259세대"],["가격","47~84㎡ 4억 9,930만~8억 9,020만"],["일정","특공 12/21 · 1순위 12/22 · 발표 12/30 · 입주 2029.07"]]},{"cat":"closing","name":"대신 해모로 클래시움","rows":[["위치","서구 서대신동 · 민영 258세대"],["가격","59~84㎡ 5억 8,200만~7억 7,400만"],["일정","특공 12/21 · 1순위 12/22 · 발표 12/30 · 입주 2029.03"]]},{"cat":"closing","name":"양정엘리온","rows":[["위치","부산진구 양정동 · 민영 70세대"],["가격","59㎡ 5억 145만"],["일정","특공 12/21 · 1순위 12/22 · 발표 12/31 · 입주 2027.03"]]},{"cat":"closing","name":"부경경마공원역 대방 디에트르 더리버(AP1BL)","rows":[["위치","강서구 범방동 · 공공지원민간임대 75세대"],["가격","보증금 1억 9,380만~1억 9,522만"],["일정","접수 12/21~22"]]},{"cat":"closing","name":"두산위브더제니스 센트럴 사하","rows":[["위치","사하구 장림동 · 무순위 1세대"],["가격","84㎡ 4억 6,000만"],["일정","접수 12/22 · 발표 12/28 · 입주 2027.01"]]},{"cat":"closing","name":"괴정역 푸르지오 더 센트럴","rows":[["위치","사하구 괴정동 · 민영 228세대[일반 103·특공 125]"],["가격","59㎡ 5억 5,300만~5억 6,300만"],["일정","특공 12/28 · 1순위 12/29 · 발표 2027.1.7 · 입주 2030.02"]]},{"cat":"closing","name":"중동 경남아너스빌 잔여세대","rows":[["위치","해운대 중동 · LH 선착순 8세대"],["일정","~12/23 마감"]]},{"cat":"recent","name":"일광 THE S","rows":[["위치","기장 일광읍 · 1,968세대"],["가격","9억 7,000만~41억"],["결과","1순위 미달 0.13:1[최고 0.41:1]"],["일정","계약 12/28~30"]]},{"cat":"recent","name":"연산역 수자인 센트리오","rows":[["위치","연제 연산동 · 139세대"],["가격","6억 5,357만~9억 1,562만"],["결과","미달 0.15:1"],["일정","계약 12/21~23"]]},{"cat":"recent","name":"연산 센텀 월드메르디앙","rows":[["위치","연제 연산동 · 무순위 10세대"],["가격","4억 2,316만"],["일정","계약 12/22"]]},{"cat":"recent","name":"호반써밋 초량","rows":[["위치","동구 초량3동 · 236세대"],["가격","59~84㎡ 5억 4,820만~7억 4,680만"],["결과","1순위 평균 0.70:1[최고 1.27:1·3타입 미달]"],["일정","계약 12/14~16 마감"]]},{"cat":"recent","name":"더샵 트리센트(조합원 자격상실분)","rows":[["위치","남구 문현동 · 103세대"],["가격","59~84㎡ 6억 2,800만~8억 4,900만"],["결과","1순위 평균 27.07:1[최고 32.04:1]"],["일정","계약 12/13~15 마감"]]},{"cat":"plan2027","name":"더샵 아시아드 엘포르타","meta":"연제구 · 999세대","sub":"1월 예정 (2곳)"},{"cat":"plan2027","name":"청룡1 재건축","meta":"금정구 청룡동 · 278세대","sub":"1월 예정 (2곳)"},{"cat":"plan2027","name":"거제2지역주택조합","meta":"연제 거제동","sub":"2월·1분기 예정 (3곳)"},{"cat":"plan2027","name":"에코델타시티 29BL","meta":"강서구","sub":"2월·1분기 예정 (3곳)"},{"cat":"plan2027","name":"더 다이너스티 가야(가야1구역)","meta":"부산진구 · 현대산업개발·대우건설 · 1,943세대","sub":"2월·1분기 예정 (3곳)"},{"cat":"plan2027","name":"대연동 협성휴포레","meta":"남구 · 2027.03","sub":"3월~하반기 예정 (5곳)"},{"cat":"plan2027","name":"남천 화목타운","meta":"수영구 · 286세대 · 2027.03","sub":"3월~하반기 예정 (5곳)"},{"cat":"plan2027","name":"수안1 재건축","meta":"동래구 · GS건설 · 710세대 · 2027.07","sub":"3월~하반기 예정 (5곳)"},{"cat":"plan2027","name":"부산온천2차 가로주택","meta":"동래구 · 2027.09","sub":"3월~하반기 예정 (5곳)"},{"cat":"plan2027","name":"안락동 동래트루엘","meta":"동래구 · 2027.11","sub":"3월~하반기 예정 (5곳)"},{"cat":"plan2027","name":"시민공원 촉진3구역","meta":"부산진구 · DL이앤씨 · 3,545세대 · 착공","sub":"2027년 중 대단지(공고 전) (6곳)"},{"cat":"plan2027","name":"오티에르 시티즌파크 촉진2-1","meta":"부산진구 · 포스코이앤씨 · 1,902세대","sub":"2027년 중 대단지(공고 전) (6곳)"},{"cat":"plan2027","name":"문현3 재개발","meta":"남구 · 2,466세대","sub":"2027년 중 대단지(공고 전) (6곳)"},{"cat":"plan2027","name":"범천1-1구역","meta":"부산진구 · 1,323세대","sub":"2027년 중 대단지(공고 전) (6곳)"},{"cat":"plan2027","name":"힐스테이트 루센츠 반여3-1","meta":"해운대 · 현대건설 · 811세대","sub":"2027년 중 대단지(공고 전) (6곳)"},{"cat":"plan2027","name":"래미안 명륜역 마크더스위트","meta":"동래 · 504[일반 87]세대","sub":"2027년 중 대단지(공고 전) (6곳)"}];
 
   var HOUSE = [
     {label:'만 30세 미만 미혼자 · 유주택자', pts:0},
