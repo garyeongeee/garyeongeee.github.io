@@ -2159,6 +2159,18 @@ function loadSites(){
   if(!Array.isArray(list) || !list.length){
     list = [makeSite(DEFAULT_SITE)];
     writeJSON(KEY_SITES, list);
+  } else {
+    // 2026-12-24 새 현장(호반써밋 초량) 전환: 옛 현장이 저장된 기기에도 새 현장을 추가하고 활성으로 연다(옛 현장·고객 기록은 그대로).
+    var hasNew = false, hasOld = false;
+    for(var n = 0; n < list.length; n++){
+      if(list[n] && list[n].id === DEFAULT_SITE.id) hasNew = true;
+      if(list[n] && list[n].id === "site_eduforet") hasOld = true;
+    }
+    if(!hasNew && hasOld){
+      list.push(makeSite(DEFAULT_SITE));
+      writeJSON(KEY_SITES, list);
+      writeStr(KEY_ACTIVE, DEFAULT_SITE.id);
+    }
   }
   return list;
 }
